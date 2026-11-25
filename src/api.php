@@ -3,15 +3,18 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
 // 1. Connexion à la base de données MySQL
-$host = "localhost";
-$db_name = "masstrack";
-$username = "root";
-$password = "";
+$host = getenv('DB_HOST') ?: 'localhost';
+$db_name = getenv('DB_NAME') ?: 'masstrack';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASS') ?: '';
+$debug = filter_var(getenv('APP_DEBUG'), FILTER_VALIDATE_BOOLEAN);
 
 try {
-    $db = new PDO("mysql:host=$host;dbname=$db_name;charset=utf8", $username, $password);
+    $db = new PDO("mysql:host=$host;dbname=$db_name;charset=utf8mb4", $username, $password);
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch(PDOException $exception) {
-    echo json_encode(["success" => false, "message" => "Erreur de connexion : " . $exception->getMessage()]);
+    $msg = $debug ? "Erreur de connexion : " . $exception->getMessage() : "Erreur serveur.";
+    echo json_encode(["success" => false, "message" => $msg]);
     exit;
 }
 
