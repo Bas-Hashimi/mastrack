@@ -16,3 +16,8 @@ CREATE TABLE IF NOT EXISTS `utilisateurs` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `identifiant` (`identifiant`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `utilisateurs` (`identifiant`, `mot_de_passe`, `donnees`, `role`, `sub_status`, `sub_expiry`) VALUES
+('test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '{}', 'user', 'inactive', NULL);
+-- compte test 
+-- pwd password
