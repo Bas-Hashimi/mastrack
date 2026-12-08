@@ -1,3 +1,4 @@
+#Spécifie que l'image de base est php v8.3 avec apache intégré
 FROM php:8.3-apache
 
 # Argument passé par compose.dev.yaml/compose.prod.yaml (prod)
@@ -9,7 +10,7 @@ RUN docker-php-ext-install pdo pdo_mysql
 # Copier le bon fichier de configuration PHP selon l'environnement
 COPY docker/php.${APP_ENV}.ini /usr/local/etc/php/conf.d/custom.ini
 
-# Copier le code de l'application dans le dossier web d'Apache
+# Copier le code de l'app dans le dossier web d'Apache
 COPY src/ /var/www/html/
 
 # Donner les bons droits au serveur web
